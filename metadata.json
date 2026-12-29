@@ -1,0 +1,6 @@
+{
+  "name": "كارت معايدة 2027",
+  "description": "كروت معايدة تفاعلية وخفيفة للموبايل لسنة 2027 بثلاثة تصميمات وهوية لونية دافئة للعائلة والأصدقاء.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
