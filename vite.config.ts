@@ -9,7 +9,7 @@ export default defineConfig(() => {
     process.env.VITE_SITE_URL ||
     process.env.VERCEL_PROJECT_PRODUCTION_URL ||
     process.env.VERCEL_URL ||
-    'https://ais-pre-g7o6iiip2tbtk5pukv23g4-210850735450.europe-west2.run.app';
+    'https://happy-new-year-2027-hazel.vercel.app';
   const siteUrl = (
     rawSiteUrl.startsWith('http') ? rawSiteUrl : `https://${rawSiteUrl}`
   ).replace(/\/+$/, '');

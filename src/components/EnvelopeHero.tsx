@@ -4,6 +4,8 @@ import {Check, PenLine, Share2, X} from 'lucide-react';
 import {SCENE_ASSETS} from '../config/theme';
 import {
   buildShareUrl,
+  buildShareUrlAsync,
+  readCardFromHashAsync,
   readCardFromUrl,
   type CardData,
 } from '../config/cardTemplates';
@@ -41,6 +43,7 @@ export function EnvelopeHero({
 
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const idleRef = useRef<gsap.core.Tween | null>(null);
+  const shareUrlRef = useRef<string>('');
 
   const isCreamTemplate = card.template === 'velvet-cream';
   const cardCenterXPercent = isCreamTemplate ? -52.4 : -50;
@@ -260,6 +263,31 @@ export function EnvelopeHero({
   }, [blurOverlayRef, countdownRef]);
 
   useEffect(() => {
+    let active = true;
+    readCardFromHashAsync().then((decoded) => {
+      if (active && decoded) {
+        setCard(decoded);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    shareUrlRef.current = buildShareUrl(card);
+    buildShareUrlAsync(card).then((url) => {
+      if (active) {
+        shareUrlRef.current = url;
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [card]);
+
+  useEffect(() => {
     if (!cardRef.current) return;
     gsap.set(cardRef.current, {xPercent: cardCenterXPercent});
   }, [cardCenterXPercent]);
@@ -279,7 +307,7 @@ export function EnvelopeHero({
   };
 
   const handleShare = async () => {
-    const shareUrl = buildShareUrl(card);
+    const shareUrl = shareUrlRef.current || buildShareUrl(card);
     try {
       if (navigator.share) {
         await navigator.share({
@@ -292,7 +320,7 @@ export function EnvelopeHero({
         return;
       }
     } catch {
-
+      void 0;
     }
 
     try {
@@ -307,8 +335,12 @@ export function EnvelopeHero({
   const handleApplyCustomCard = (nextCard: CardData) => {
     setCard(nextCard);
     setIsCreateOpen(false);
-    const nextUrl = buildShareUrl(nextCard);
-    window.history.replaceState({}, '', nextUrl);
+    const fallbackUrl = buildShareUrl(nextCard);
+    window.history.replaceState({}, '', fallbackUrl);
+    buildShareUrlAsync(nextCard).then((compressedUrl) => {
+      shareUrlRef.current = compressedUrl;
+      window.history.replaceState({}, '', compressedUrl);
+    });
   };
 
   return (

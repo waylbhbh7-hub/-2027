@@ -1,8 +1,9 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Check, Copy, Eye, X} from 'lucide-react';
 import {
   CARD_TEMPLATES,
   buildShareUrl,
+  buildShareUrlAsync,
   type CardData,
   type CardTemplateId,
 } from '../config/cardTemplates';
@@ -28,6 +29,17 @@ export function CreateCardModal({
     initialCard.template,
   );
   const [copied, setCopied] = useState(false);
+  const shareUrlRef = useRef<string>('');
+
+  const cleanedFrom = from.trim().replace(/^[\s—–-]+|[\s—–-]+$/gu, '');
+  const cleanedTo = to.trim().replace(/^[\s—–-]+|[\s—–-]+$/gu, '');
+
+  const draftCard: CardData = {
+    from: cleanedFrom || 'مريم',
+    to: cleanedTo,
+    message: message.trim() || initialCard.message,
+    template,
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -44,17 +56,28 @@ export function CreateCardModal({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, initialCard, onClose]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    const current: CardData = {
+      from: cleanedFrom || 'مريم',
+      to: cleanedTo,
+      message: message.trim() || initialCard.message,
+      template,
+    };
+    shareUrlRef.current = buildShareUrl(current);
+    buildShareUrlAsync(current).then((url) => {
+      if (active) shareUrlRef.current = url;
+    });
+    return () => {
+      active = false;
+    };
+  }, [isOpen, cleanedFrom, cleanedTo, message, template, initialCard.message]);
+
   if (!isOpen) return null;
 
-  const draftCard: CardData = {
-    from: from.trim() || 'مريم',
-    to: to.trim(),
-    message: message.trim() || initialCard.message,
-    template,
-  };
-
   const handleCopyShareLink = async () => {
-    const shareUrl = buildShareUrl(draftCard);
+    const shareUrl = shareUrlRef.current || buildShareUrl(draftCard);
     try {
       if (navigator.share) {
         await navigator.share({
@@ -67,7 +90,7 @@ export function CreateCardModal({
         return;
       }
     } catch {
-
+      void 0;
     }
 
     try {
