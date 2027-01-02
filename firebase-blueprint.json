@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Wish": {
+      "title": "Wish",
+      "description": "A public guestbook wish submitted by a wedding guest.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the guest leaving the wish."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Wedding wish message in Arabic or English."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Always true for visible guestbook entries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the wish was posted."
+        }
+      },
+      "required": ["name", "message", "isPublic", "createdAt"]
+    },
+    "Rsvp": {
+      "title": "Rsvp",
+      "description": "A private attendance confirmation submitted by a wedding guest.",
+      "type": "object",
+      "properties": {
+        "guestName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Full name of the guest confirming attendance."
+        },
+        "attending": {
+          "type": "boolean",
+          "description": "Whether the guest will attend the wedding."
+        },
+        "guestsCount": {
+          "type": "integer",
+          "description": "Number of guests attending (0 if unable to attend, 1 to 10 if attending)."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Optional phone number for wedding coordination."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional note for the couple."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the RSVP was submitted."
+        }
+      },
+      "required": ["guestName", "attending", "guestsCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/wishes/{wishId}": {
+      "schema": { "$ref": "#/entities/Wish" },
+      "description": "Public wedding guestbook wishes wall shared across guests."
+    },
+    "/rsvps/{rsvpId}": {
+      "schema": { "$ref": "#/entities/Rsvp" },
+      "description": "Write-only private guest RSVP responses isolated to protect contact info."
+    }
+  }
+}

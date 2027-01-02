@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isValidWish(data) {
+      return data.keys().hasAll(['name', 'message', 'isPublic', 'createdAt'])
+        && data.keys().hasOnly(['name', 'message', 'isPublic', 'createdAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.message is string
+        && data.message.size() >= 1
+        && data.message.size() <= 500
+        && data.isPublic is bool
+        && data.isPublic == true
+        && data.createdAt == request.time;
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidRsvp(data) {
+      return data.keys().hasAll(['guestName', 'attending', 'guestsCount', 'createdAt'])
+        && data.keys().hasOnly(['guestName', 'attending', 'guestsCount', 'phone', 'note', 'createdAt'])
+        && data.guestName is string
+        && data.guestName.size() >= 1
+        && data.guestName.size() <= 100
+        && data.attending is bool
+        && data.guestsCount is int
+        && (
+          (data.attending == true && data.guestsCount >= 1 && data.guestsCount <= 10) ||
+          (data.attending == false && data.guestsCount == 0)
+        )
+        && isValidOptionalString(data, 'phone', 30)
+        && isValidOptionalString(data, 'note', 300)
+        && data.createdAt == request.time;
+    }
+
+    match /wishes/{wishId} {
+      allow get: if isValidId(wishId) && resource.data.isPublic == true;
+      allow list: if resource.data.isPublic == true;
+      allow create: if isValidId(wishId) && isValidWish(incoming());
+      allow update, delete: if false;
+    }
+
+    match /rsvps/{rsvpId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(rsvpId) && isValidRsvp(incoming());
+      allow update, delete: if false;
+    }
+
+    match /admins/{adminId} {
+      allow read, write: if false;
+    }
+  }
+}
