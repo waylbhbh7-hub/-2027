@@ -7,6 +7,7 @@ import { BrideScriptName, FiligreeCorner, GoldDivider, GroomScriptName, LotusCor
 interface CoverGateProps {
   onOpenComplete: () => void;
   onStartOpen: () => void;
+  onDoorsOpen?: () => void;
 }
 
 interface ParticleSpec {
@@ -27,7 +28,7 @@ const MOTES = [
   { id: 6, left: '90%', top: '50%', size: 6 },
 ];
 
-export function CoverGate({ onOpenComplete, onStartOpen }: CoverGateProps) {
+export function CoverGate({ onOpenComplete, onStartOpen, onDoorsOpen }: CoverGateProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const doorLeftRef = useRef<HTMLDivElement | null>(null);
   const doorRightRef = useRef<HTMLDivElement | null>(null);
@@ -239,15 +240,22 @@ export function CoverGate({ onOpenComplete, onStartOpen }: CoverGateProps) {
     }
 
     if (doorLeftRef.current && doorRightRef.current) {
-      tl.to(
-        doorLeftRef.current,
-        {
-          xPercent: -102,
-          duration: 1.08,
-          ease: 'power4.inOut',
+      tl.call(
+        () => {
+          onDoorsOpen?.();
         },
+        [],
         0.42
-      ).to(
+      )
+        .to(
+          doorLeftRef.current,
+          {
+            xPercent: -102,
+            duration: 1.08,
+            ease: 'power4.inOut',
+          },
+          0.42
+        ).to(
         doorRightRef.current,
         {
           xPercent: 102,

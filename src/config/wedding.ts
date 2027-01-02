@@ -37,7 +37,8 @@ export const WEDDING = {
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=City+Mark+Resort+Soul+Hall',
   closingQuote: 'Your presence would be the greatest gift we could receive!',
-  backgroundAudio: '',
+  backgroundAudio:
+    '/assets/aistudio/Albumaty.Com_mhmwd_alasyly_wakhyra__-_mslsl_atnyn_ghyrna_-_ma_sabryn__1__f537b66c.mp3',
   canonicalUrl: 'https://happy-new-year-2027-hazel.vercel.app/',
   dressCodeNote: 'Romantic blush, rose & champagne tones',
   dressCode: [

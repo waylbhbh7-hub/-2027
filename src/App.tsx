@@ -6,7 +6,7 @@ import { CalendarCard } from './components/CalendarCard';
 import { CoverGate } from './components/CoverGate';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { GuestbookSection } from './components/GuestbookSection';
-import { MusicPlayer } from './components/MusicPlayer';
+import { MusicPlayer, type MusicPlayerHandle } from './components/MusicPlayer';
 import { BrideScriptName, FiligreeCorner, GoldDivider, GroomScriptName, LotusCornerImage } from './components/Ornaments';
 import { RsvpModal } from './components/RsvpModal';
 import { getShareUrl, WEDDING } from './config/wedding';
@@ -36,9 +36,9 @@ function getCountdownParts(): CountdownParts {
 
 function InvitationContent() {
   const pageRef = useRef<HTMLElement | null>(null);
+  const musicRef = useRef<MusicPlayerHandle | null>(null);
   const [opened, setOpened] = useState(false);
   const [revealing, setRevealing] = useState(false);
-  const [musicStarted, setMusicStarted] = useState(false);
   const [rsvpOpen, setRsvpOpen] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
   const [countdown, setCountdown] = useState<CountdownParts>(() => getCountdownParts());
@@ -200,8 +200,11 @@ function InvitationContent() {
       {!opened && (
         <CoverGate
           onStartOpen={() => {
-            setMusicStarted(true);
+            musicRef.current?.startSyncedReveal();
             setRevealing(true);
+          }}
+          onDoorsOpen={() => {
+            musicRef.current?.bloomWithDoors();
           }}
           onOpenComplete={() => {
             setOpened(true);
@@ -518,7 +521,7 @@ function InvitationContent() {
       </main>
 
       <RsvpModal open={rsvpOpen} onClose={() => setRsvpOpen(false)} />
-      <MusicPlayer src={WEDDING.backgroundAudio} autoPlaySignal={musicStarted} />
+      <MusicPlayer ref={musicRef} src={WEDDING.backgroundAudio} revealed={opened} />
     </div>
   );
 }
