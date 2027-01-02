@@ -3,6 +3,8 @@ import galleryCoupleImg from '../assets/images/gallery_couple_faceless.webp';
 import galleryRingsImg from '../assets/images/gallery_rings.webp';
 import lotusBottomRightImg from '../assets/images/lotus_corner_br.webp';
 import lotusTopLeftImg from '../assets/images/lotus_corner_tl.webp';
+import wordmarkKaramImg from '../assets/images/wordmark_karam.webp';
+import wordmarkOmniaImg from '../assets/images/wordmark_omnia.webp';
 
 export interface DressCodeSwatch {
   name: string;
@@ -51,6 +53,8 @@ export const WEDDING = {
     galleryCouple: galleryCoupleImg,
     galleryBouquet: galleryBouquetImg,
     galleryRings: galleryRingsImg,
+    wordmarkKaram: wordmarkKaramImg,
+    wordmarkOmnia: wordmarkOmniaImg,
   },
   wishSuggestions: [
     'ألف مبروك يا أحلى عروسين، ربنا يسعدكم ويتمم لكم على خير 💕',

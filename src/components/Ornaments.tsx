@@ -84,3 +84,27 @@ export function FiligreeCorner({
     </span>
   );
 }
+
+export function GroomScriptName({ className = 'h-[1.28em]' }: { className?: string }) {
+  return (
+    <img
+      src={WEDDING.assets.wordmarkKaram}
+      alt={WEDDING.groom}
+      draggable={false}
+      referrerPolicy="no-referrer"
+      className={`mx-auto inline-block w-auto select-none object-contain align-middle ${className}`}
+    />
+  );
+}
+
+export function BrideScriptName({ className = 'h-[1.12em]' }: { className?: string }) {
+  return (
+    <img
+      src={WEDDING.assets.wordmarkOmnia}
+      alt={WEDDING.bride}
+      draggable={false}
+      referrerPolicy="no-referrer"
+      className={`mx-auto inline-block w-auto select-none object-contain align-middle ${className}`}
+    />
+  );
+}

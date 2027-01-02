@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Heart, Sparkles } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { WEDDING } from '../config/wedding';
-import { FiligreeCorner, GoldDivider, LotusCornerImage } from './Ornaments';
+import { BrideScriptName, FiligreeCorner, GoldDivider, GroomScriptName, LotusCornerImage } from './Ornaments';
 
 interface CoverGateProps {
   onOpenComplete: () => void;
@@ -334,12 +334,12 @@ export function CoverGate({ onOpenComplete, onStartOpen }: CoverGateProps) {
               {WEDDING.eyebrow}
             </p>
 
-            <h1 className="font-script mt-3 text-[54px] leading-[1.02] text-[#9E455F] sm:text-[58px]">
-              {WEDDING.groom}
+            <h1 className="mt-3 flex justify-center">
+              <GroomScriptName className="h-[68px] sm:h-[74px]" />
             </h1>
             <span className="font-script -my-1 text-3xl text-[#C9A96E]">&amp;</span>
-            <h2 className="font-script text-[54px] leading-[1.02] text-[#9E455F] sm:text-[58px]">
-              {WEDDING.bride}
+            <h2 className="flex justify-center">
+              <BrideScriptName className="h-[60px] sm:h-[64px]" />
             </h2>
 
             <GoldDivider className="my-5" />
@@ -355,9 +355,8 @@ export function CoverGate({ onOpenComplete, onStartOpen }: CoverGateProps) {
             <button
               type="button"
               onClick={handleOpen}
-              className="btn-shimmer mt-8 inline-flex min-w-[184px] cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#B05470] via-[#9E455F] to-[#8B3952] px-9 py-3.5 text-sm font-semibold tracking-[0.12em] text-white shadow-[0_12px_26px_rgba(158,69,95,0.38)] ring-1 ring-[#F4D9A3]/55 transition-transform duration-200 hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A84F6A] focus-visible:ring-offset-2 active:scale-95"
+              className="btn-shimmer mt-8 inline-flex min-w-[184px] cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#B05470] via-[#9E455F] to-[#8B3952] px-9 py-3.5 text-sm font-semibold tracking-[0.12em] text-white shadow-[0_12px_26px_rgba(158,69,95,0.38)] ring-1 ring-[#F4D9A3]/55 transition-transform duration-200 hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A84F6A] focus-visible:ring-offset-2 active:scale-95"
             >
-              <Sparkles className="h-4 w-4 text-[#FCE6B5]" />
               <span>Open</span>
             </button>
           </div>

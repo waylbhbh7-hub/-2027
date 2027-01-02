@@ -7,7 +7,7 @@ import { CoverGate } from './components/CoverGate';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { GuestbookSection } from './components/GuestbookSection';
 import { MusicPlayer } from './components/MusicPlayer';
-import { FiligreeCorner, GoldDivider, LotusCornerImage } from './components/Ornaments';
+import { BrideScriptName, FiligreeCorner, GoldDivider, GroomScriptName, LotusCornerImage } from './components/Ornaments';
 import { RsvpModal } from './components/RsvpModal';
 import { getShareUrl, WEDDING } from './config/wedding';
 
@@ -239,14 +239,14 @@ function InvitationContent() {
                 {WEDDING.eyebrow}
               </p>
 
-              <h1 className="hero-name font-script mt-7 text-[66px] leading-[0.98] text-[#9E455F] sm:text-[74px]">
-                {WEDDING.groom}
+              <h1 className="hero-name mt-7 flex justify-center">
+                <GroomScriptName className="h-[82px] sm:h-[90px]" />
               </h1>
               <span className="hero-name font-script block py-1 text-4xl text-[#C9A96E]">
                 &amp;
               </span>
-              <h2 className="hero-name font-script text-[66px] leading-[0.98] text-[#9E455F] sm:text-[74px]">
-                {WEDDING.bride}
+              <h2 className="hero-name flex justify-center">
+                <BrideScriptName className="h-[72px] sm:h-[78px]" />
               </h2>
 
               <div className="hero-divider origin-center">
@@ -276,10 +276,10 @@ function InvitationContent() {
 
             <div className="mt-10 space-y-5">
               <div>
-                <p className="font-script text-[56px] leading-[1.02] text-[#9E455F]">
-                  {WEDDING.groom}
+                <p className="flex justify-center">
+                  <GroomScriptName className="h-[68px]" />
                 </p>
-                <p className="mt-1 font-editorial text-xs font-semibold uppercase tracking-[0.22em] text-[#8B6B74]">
+                <p className="mt-2 font-editorial text-xs font-semibold uppercase tracking-[0.22em] text-[#8B6B74]">
                   Groom
                 </p>
               </div>
@@ -287,10 +287,10 @@ function InvitationContent() {
               <p className="font-script text-4xl text-[#C9A96E]">&amp;</p>
 
               <div>
-                <p className="font-script text-[56px] leading-[1.02] text-[#9E455F]">
-                  {WEDDING.bride}
+                <p className="flex justify-center">
+                  <BrideScriptName className="h-[60px]" />
                 </p>
-                <p className="mt-1 font-editorial text-xs font-semibold uppercase tracking-[0.22em] text-[#8B6B74]">
+                <p className="mt-2 font-editorial text-xs font-semibold uppercase tracking-[0.22em] text-[#8B6B74]">
                   Bride
                 </p>
               </div>
@@ -490,8 +490,10 @@ function InvitationContent() {
               {WEDDING.closingQuote}
             </p>
 
-            <p className="mt-3 font-script text-4xl text-[#9E455F]">
-              {WEDDING.groom} &amp; {WEDDING.bride}
+            <p className="mt-4 flex items-center justify-center gap-2">
+              <GroomScriptName className="h-[42px]" />
+              <span className="font-script text-3xl text-[#C9A96E]">&amp;</span>
+              <BrideScriptName className="h-[36px]" />
             </p>
 
             <button
